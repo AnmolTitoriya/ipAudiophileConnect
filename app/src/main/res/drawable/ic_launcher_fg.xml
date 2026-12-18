@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  ipAudiophile Connect launcher icon foreground (same wheel as ipAudiophile Stream, link glyph on the centre button): the wheel, drawn with the same proportions as the in-app wheel
+  (centre button 0.34R, labels on the ring midline at 0.67R, icon unit 0.052R). R = 33 so it fits the 66dp adaptive-icon safe zone.
+  "IP" takes the place of "MENU".
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- soft shadow under the wheel -->
+    <path
+        android:fillColor="#33000000"
+        android:pathData="M54,56m-33.4,0a33.4,33.4 0,1 1,66.8 0a33.4,33.4 0,1 1,-66.8 0" />
+
+    <!-- black wheel -->
+    <path
+        android:fillColor="#FF8A0303"
+        android:pathData="M54,54m-33,0a33,33 0,1 1,66 0a33,33 0,1 1,-66 0" />
+    <!-- faint rim light -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#26FFFFFF"
+        android:strokeWidth="0.7"
+        android:pathData="M54,54m-32.6,0a32.6,32.6 0,1 1,65.2 0a32.6,32.6 0,1 1,-65.2 0" />
+
+    <!-- centre button shadow + blood-red button -->
+    <path
+        android:fillColor="#59000000"
+        android:pathData="M54,54.6m-12.2,0a12.2,12.2 0,1 1,24.4 0a12.2,12.2 0,1 1,-24.4 0" />
+    <path android:pathData="M54,54m-11.2,0a11.2,11.2 0,1 1,22.4 0a11.2,11.2 0,1 1,-22.4 0">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endColor="#FFE3CFA8"
+                android:endY="65.2"
+                android:startColor="#FFFFF4E2"
+                android:startY="42.8"
+                android:type="linear" />
+        </aapt:attr>
+    </path>
+
+
+    <!-- connect: a link glyph on the centre button -->
+    <group android:translateX="46.6" android:translateY="46.6" android:scaleX="0.66" android:scaleY="0.66">
+        <path
+            android:fillColor="#FF8A0303"
+            android:pathData="M3.9,12c0,-1.71 1.39,-3.1 3.1,-3.1h4V7H7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5h4v-1.9H7c-1.71,0 -3.1,-1.39 -3.1,-3.1zM8,13h8v-2H8v2zM17,7h-4v1.9h4c1.71,0 3.1,1.39 3.1,3.1s-1.39,3.1 -3.1,3.1h-4V17h4c2.76,0 5,-2.24 5,-5s-2.24,-5 -5,-5z" />
+    </group>
+
+    <!-- "IP" where MENU would be: medium-bold, optically centred (visual centre on x=54, y=31.9 - the label position) -->
+    <group android:translateX="0.4" android:translateY="0.4">
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:pathData="M49.5,28.1 H51.3 V35.7 H49.5 Z" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M53.5,28.1 H56.4 C57.8,28.1 58.6,29.1 58.6,30.4 C58.6,31.7 57.8,32.7 56.4,32.7 H55.3 V35.7 H53.5 Z M55.3,29.7 V31.1 H56.3 C56.8,31.1 57.0,30.8 57.0,30.4 C57.0,30.0 56.8,29.7 56.3,29.7 Z" />
+    </group>
+
+    <!-- previous (left) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36.02,51.43 L32.58,54 L36.02,56.57 Z M32.93,51.43 L29.49,54 L32.93,56.57 Z M27.52,51.43 H28.38 V56.57 H27.52 Z" />
+    <!-- next (right) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M72.0,51.43 L75.42,54 L72.0,56.57 Z M75.07,51.43 L78.5,54 L75.07,56.57 Z M79.62,51.43 H80.48 V56.57 H79.62 Z" />
+    <!-- play / pause (bottom) -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M48.85,73.53 L52.63,76.1 L48.85,78.67 Z M54.52,73.53 H55.72 V78.67 H54.52 Z M57.09,73.53 H58.29 V78.67 H57.09 Z" />
+</vector>
