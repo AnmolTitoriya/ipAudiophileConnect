@@ -50,6 +50,30 @@ Check this list first. You only need the parts for what you want to do.
 
 ---
 
+## Safety: only install the official file
+
+**Never install this app, or any app, from a random APK.** Fake or "modded" copies of apps are a common way to steal passwords, bank details and accounts. A changed copy of ipAudiophile Connect could do the same.
+
+Only install ipAudiophile Connect from one of these:
+1. The **Releases** page of this GitHub repository.
+2. A copy you built yourself from this code (see the build steps below).
+
+Do **not** install a copy from a link in a comment, a direct message, Telegram or WhatsApp, a file-sharing site, or a page that says "premium unlocked", "pro" or "mod". If someone sends you a file, ask for the GitHub link instead. Report fake copies by opening an issue on this repository.
+
+**Check the file before you install it** (optional but recommended):
+- Windows: `certutil -hashfile app-release.apk SHA256` and compare with the checksum on the Release page.
+- Check who signed it with `apksigner verify --print-certs app-release.apk` (part of the Android SDK build-tools). The official release is signed with this certificate:
+
+      SHA-256: 26:25:4B:CC:0F:09:43:43:D7:B0:04:BE:0B:0C:9A:F3:AB:34:1A:F0:50:E6:50:93:9D:96:76:C1:C7:56:E2:8C
+
+  If you built the app yourself, your own signing key gives a different value, which is normal.
+
+**What the official app asks for:** internet access only. It has no storage, contacts or notification permissions. If a copy asks for more, such as SMS, contacts, camera, location or "display over other apps", delete it.
+
+**Passwords:** enter your Spotify or Google password only on Spotify's or Google's own sign-in page, which opens in your browser. This app never asks for it. In Settings you paste only the public Client ID. Never paste a Client secret.
+
+---
+
 ## Part 1. Install the app (no coding needed)
 
 1. Get the file `app-release.apk`. Either download it from this repository's **Releases** page (if the owner has published one), or build it yourself with Part 3.
