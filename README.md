@@ -26,7 +26,7 @@ Check this list first. You only need the parts for what you want to do.
 
 **To use the Library tab with Spotify**
 - A Spotify account. **Spotify Premium** is needed to start songs from inside Connect. A free account can list playlists but cannot start playback.
-- The Spotify app installed and signed in on the same phone, opened at least once.
+- The Spotify app installed and signed in on the same phone, opened at least once. Once you are connected, the Library tab has a now-playing bar with previous, play or pause and next buttons that work without opening Spotify.
 - A free Spotify developer account (the same login, created when you first open the dashboard).
 - The email of every Spotify account that will sign in, ready to add under User Management. Development mode allows 5 people.
 - A browser and a working internet connection. About 10 minutes.

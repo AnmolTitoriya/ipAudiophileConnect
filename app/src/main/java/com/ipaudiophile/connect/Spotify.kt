@@ -118,6 +118,45 @@ class Spotify(private val ctx: Context) : Source {
         return code in 200..204
     }
 
+    override val hasTransport get() = true
+
+    override fun nowPlaying(): SNow? {
+        val j = get("https://api.spotify.com/v1/me/player?additional_types=track&market=from_token") ?: return null   // 204 (nothing playing) comes back as null
+        val item = j.optJSONObject("item") ?: return null
+        val artists = item.optJSONArray("artists")?.let { a -> (0 until a.length()).joinToString(", ") { a.getJSONObject(it).optString("name") } }.orEmpty()
+        return SNow(item.optString("name"), artists, pickImg(item.optJSONObject("album")?.optJSONArray("images")), j.optBoolean("is_playing", false))
+    }
+
+    /** Skips or pauses through the Spotify API, so the Spotify app does not have to open. Needs Premium. */
+    override fun transport(action: String): Boolean {
+        val t = access() ?: return false
+        val (method, path) = when (action) {
+            "next" -> "POST" to "next"
+            "previous" -> "POST" to "previous"
+            "pause" -> "PUT" to "pause"
+            else -> "PUT" to "play"
+        }
+        val base = "https://api.spotify.com/v1/me/player/$path"
+        var code = send(t, method, base)
+        if (code == 404) {
+            val dev = pickDevice()
+            if (!dev.isNullOrBlank()) code = send(t, method, "$base?device_id=" + enc(dev))
+        }
+        android.util.Log.w("ipAudiophile Connect", "transport $action code=$code")
+        return code in 200..204
+    }
+
+    private fun send(token: String, method: String, url: String): Int {
+        val c = URL(url).openConnection() as HttpURLConnection
+        return try {
+            c.requestMethod = method; c.doOutput = true
+            c.setRequestProperty("Authorization", "Bearer $token")
+            c.setFixedLengthStreamingMode(0)
+            c.outputStream.close()
+            c.responseCode
+        } catch (e: Exception) { android.util.Log.w("ipAudiophile Connect", "transport failed", e); -1 } finally { c.disconnect() }
+    }
+
     /** Searches Spotify for [q] and plays the top songs as a queue on the user's Spotify device. Call off the main thread. */
     fun searchPlay(q: String): Boolean {
         val j = get("https://api.spotify.com/v1/search?type=track&limit=10&market=from_token&q=" + enc(q)) ?: return false

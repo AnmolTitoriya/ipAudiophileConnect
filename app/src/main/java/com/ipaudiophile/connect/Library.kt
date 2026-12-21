@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -70,6 +71,17 @@ private fun SourceLibrary(sp: Source, authTick: Int) {
     }
     LaunchedEffect(connected) { if (connected && playlists == null) load() }
 
+    // what is playing, refreshed every few seconds while this screen is open
+    var now by remember { mutableStateOf<SNow?>(null) }
+    var busy by remember { mutableStateOf(false) }
+    LaunchedEffect(connected) {
+        if (!sp.hasTransport) return@LaunchedEffect
+        while (connected) {
+            now = withContext(Dispatchers.IO) { sp.nowPlaying() }
+            delay(3000)
+        }
+    }
+
     /** Plays through the Spotify API when allowed (Premium, Spotify installed); otherwise shows a message and stays in this app. */
     fun playFrom(list: List<STrack>, i: Int) {
         val pid = openId ?: return
@@ -96,7 +108,7 @@ private fun SourceLibrary(sp: Source, authTick: Int) {
         }
 
         if (connected) Text(sp.attribution, color = SUB, fontSize = 11.sp, modifier = Modifier.padding(top = 4.dp))
-        when {
+        Box(Modifier.weight(1f)) { when {
             !sp.configured -> Note("${sp.name} sign-in is not set up in this build yet.")
             !connected -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(sp.blurb, color = SUB, fontSize = 15.sp, modifier = Modifier.padding(bottom = 18.dp))
@@ -145,7 +157,36 @@ private fun SourceLibrary(sp: Source, authTick: Int) {
                     }
                 }
             }
+        } }
+        if (connected && sp.hasTransport) NowBar(now, busy) { action ->
+            if (!busy) {
+                busy = true
+                scope.launch {
+                    val ok = withContext(Dispatchers.IO) { sp.transport(action) }
+                    if (!ok) android.widget.Toast.makeText(ctx, "Could not control ${sp.name}. Start a song once, and check that Premium is on.", android.widget.Toast.LENGTH_LONG).show()
+                    delay(600)
+                    now = withContext(Dispatchers.IO) { sp.nowPlaying() }
+                    busy = false
+                }
+            }
         }
+    }
+}
+
+/** What is playing, with previous, play or pause, and next. Works through the music service, so its app stays closed. */
+@Composable
+private fun NowBar(now: SNow?, busy: Boolean, onAction: (String) -> Unit) {
+    Row(Modifier.fillMaxWidth().padding(top = 8.dp).clip(RoundedCornerShape(16.dp)).background(CARD).padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
+        UrlArt(now?.img, Modifier.size(44.dp))
+        Column(Modifier.padding(start = 10.dp).weight(1f)) {
+            Text(now?.title ?: "Nothing playing", color = INK, fontSize = 14.sp, fontWeight = FontWeight.Medium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(now?.artist ?: "Tap a song to start", color = SUB, fontSize = 12.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        }
+        val tint = if (busy) SUB else INK
+        Icon(Icons.Filled.SkipPrevious, "Previous", tint = tint, modifier = Modifier.clip(RoundedCornerShape(50)).clickable { onAction("previous") }.padding(8.dp).size(28.dp))
+        Icon(if (now?.playing == true) Icons.Filled.Pause else Icons.Filled.PlayArrow, if (now?.playing == true) "Pause" else "Play", tint = tint,
+            modifier = Modifier.clip(RoundedCornerShape(50)).clickable { onAction(if (now?.playing == true) "pause" else "play") }.padding(8.dp).size(32.dp))
+        Icon(Icons.Filled.SkipNext, "Next", tint = tint, modifier = Modifier.clip(RoundedCornerShape(50)).clickable { onAction("next") }.padding(8.dp).size(28.dp))
     }
 }
 
